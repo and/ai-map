@@ -20,7 +20,7 @@ Everyone starts with six shared basics: what AI, machine learning and LLMs are, 
 | Use AI | Professional at work | How do I use AI to do my job better? |
 | Use AI | Everyday user | How can AI help me day to day, and when can I trust it? |
 
-The page opens on three tabs: Build AI, Shape AI and Use AI. Choosing one shows the perspectives inside it, and choosing a perspective opens its concepts. Each perspective has nine concepts in three groups, and links to related perspectives. That's 87 concepts in all. Every concept has a one-line explanation and one beginner-friendly link to learn it from.
+The page groups the perspectives into three tabs: Build AI, Shape AI and Use AI. Choosing a group shows the perspectives inside it, and choosing a perspective opens its concepts. Before a group is chosen, a short list links straight to every perspective, for people who don't know which group they belong in. Each perspective has nine concepts in three groups, and links to related perspectives. That's 87 concepts in all. Every concept has a one-line explanation and one beginner-friendly link to learn it from.
 
 ## How it works
 

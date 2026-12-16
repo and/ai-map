@@ -80,6 +80,10 @@ a.tab[aria-current="true"] { border-bottom-color: var(--c); }
 .tab-meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 4px; }
 .tab-blurb { font-size: 14px; color: var(--ink); max-width: 34ch; }
 .hint { margin: 16px 0 0; color: var(--muted); }
+.jump { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.jump li { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.jump-fam { font-weight: 600; color: var(--c); min-width: 6.5em; }
+.jump a { color: var(--ink); text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
 a.card { display: grid; grid-template-rows: auto 1fr auto; gap: 8px; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
 a.card:hover { border-color: var(--c); }
@@ -204,11 +208,11 @@ footer a { text-underline-offset: 2px; }
   var BASICS = {
     name: "What everyone should know",
     items: [
-      ["ai-ml-llm", "AI, machine learning and LLMs", "AI is the field, machine learning learns from data, and LLMs are machine-learning models for language.", R.ibmAiVsMl],
-      ["training-inference", "Training vs using a model", "Training builds a model once. Inference is every time you use it.", R.ibmInference],
-      ["tokens-context", "Tokens and the context window", "Models read text in small chunks and can only hold so much at once.", R.ibmContext],
+      ["ai-ml-llm", "How AI, machine learning and LLMs relate", "AI is the broad field. Machine learning is one way to do it, by learning from examples. LLMs (large language models) are machine learning for text.", R.ibmAiVsMl],
+      ["training-inference", "Training a model vs using it", "Training builds a model once. Using it afterwards is called inference.", R.ibmInference],
+      ["tokens-context", "Tokens and the context window", "Models read text in small chunks (tokens) and can only hold so many at once (the context window).", R.ibmContext],
       ["hallucination", "Why models make things up", "They predict likely words, so a confident answer can still be wrong.", R.ibmHallucinations],
-      ["prompting", "Prompting", "Clear instructions, context and examples get far better results.", R.learnPrompting],
+      ["prompting", "Writing good prompts", "A prompt is what you type. Clear instructions, context and examples get far better results.", R.learnPrompting],
       ["data-sharing", "What happens to what you share", "Depending on the product, what you type may be stored or used for training.", R.ibmPrivacy]
     ],
     links: [R.simpleTerms, R.jargon, R.elementsOfAi]
@@ -219,12 +223,12 @@ footer a { text-underline-offset: 2px; }
       { id: "researcher", name: "Researcher", question: "How do models work inside, and how do we make them better?", who: "Students and scientists studying how models learn, reason and fail.", groups: [
         { name: "Foundations", items: [
           ["math", "Linear algebra, probability, calculus", "The mathematics every model is built from.", R.threeBlue],
-          ["backprop", "Neural networks and backpropagation", "How networks learn, by nudging weights to reduce error.", R.karpathy],
+          ["backprop", "Neural networks and backpropagation", "How networks learn, by nudging their internal numbers (weights) to reduce error.", R.karpathy],
           ["transformers", "Attention and transformers", "The architecture behind today's language models.", R.illustratedTransformer]
         ] },
         { name: "Training at scale", items: [
           ["pretraining", "Pretraining and scaling laws", "Bigger models and more data improve results predictably, up to a point.", R.karpathyIntro],
-          ["post-training", "Post-training: RLHF and DPO", "Shaping a raw model into a helpful assistant.", R.karpathyDeep],
+          ["post-training", "Post-training (RLHF, DPO)", "Shaping a raw model into a helpful assistant, often using human feedback.", R.karpathyDeep],
           ["reasoning", "Reasoning and test-time compute", "Letting models think longer to solve harder problems.", R.whyWeThink]
         ] },
         { name: "Research practice", items: [
@@ -241,30 +245,30 @@ footer a { text-underline-offset: 2px; }
         ] },
         { name: "Models", items: [
           ["classical-ml", "Classical machine learning", "Regression, decision trees and clustering still solve many problems best.", R.statquest],
-          ["fine-tuning", "Fine-tuning and LoRA", "Adapting a pretrained model to your task with less compute.", R.ibmFineTuning],
+          ["fine-tuning", "Fine-tuning and LoRA", "Adapting a pretrained model to your task. LoRA is a cheaper way to do it.", R.ibmFineTuning],
           ["metrics", "Evaluation metrics", "Accuracy, precision and recall, and when each one misleads.", R.statquest]
         ] },
         { name: "Running models", items: [
-          ["serving", "Serving and inference", "Running models behind an API, with tools like vLLM or Ollama.", R.ollama],
-          ["quantisation", "Quantisation and optimisation", "Smaller, faster models with little loss in quality.", R.ibmQuantization],
-          ["mlops", "MLOps", "Versioning, monitoring and retraining models in production.", null]
+          ["serving", "Serving and inference", "Running models so apps can call them, with tools like vLLM or Ollama.", R.ollama],
+          ["quantisation", "Quantisation and optimisation", "Shrinking models so they run faster and cheaper, with little loss in quality.", R.ibmQuantization],
+          ["mlops", "MLOps: keeping models running", "Versioning, monitoring and retraining models once real people use them.", null]
         ] }
       ], links: [R.fastai, R.statquest], related: ["researcher", "ai-engineer"] },
       { id: "ai-engineer", name: "AI engineer", question: "How do I build reliable products on top of existing models?", who: "Software engineers building apps, features and agents with model APIs.", groups: [
         { name: "Building blocks", items: [
           ["apis-structured", "Model APIs and structured output", "Call a model from code and get data back, not prose.", R.willisonSchemas],
           ["context-eng", "Context engineering", "Choosing exactly what the model sees on each call.", R.contextEng],
-          ["tool-use", "Tool use and MCP", "Letting models call functions, APIs and other systems.", R.mcpCourse]
+          ["tool-use", "Tool use and MCP", "Letting models call functions and other systems. MCP is a common standard for this.", R.mcpCourse]
         ] },
         { name: "Systems", items: [
-          ["rag", "Retrieval (RAG) and embeddings", "Fetching the right documents so answers are grounded in your data.", R.pineconeRag],
+          ["rag", "Retrieval (RAG) and embeddings", "Fetching the right documents so answers rest on your data. Embeddings find text by meaning.", R.pineconeRag],
           ["agents", "Agents and workflows", "Workflows follow a fixed path. Agents choose their own next step.", R.effectiveAgents],
-          ["agent-memory", "Memory", "What a system keeps between conversations, and how it recalls it.", R.agentMemory]
+          ["agent-memory", "Memory across conversations", "What a system keeps between conversations, and how it recalls it.", R.agentMemory]
         ] },
         { name: "Reliability", items: [
-          ["evals-eng", "Evals and error analysis", "Study real failures, then test for them on every change.", R.hamelField],
+          ["evals-eng", "Evals and error analysis", "Evals are tests for AI output. Study real failures, then test for them on every change.", R.hamelField],
           ["observability", "Tracing and observability", "Seeing every step a system took when something goes wrong.", R.phoenix],
-          ["cost-latency", "Cost, latency and fallbacks", "Keep it fast and affordable, and fail gracefully.", R.promptCaching]
+          ["cost-latency", "Cost, speed and fallbacks", "Keep it fast and affordable, with a backup plan when a call fails.", R.promptCaching]
         ] }
       ], links: [R.effectiveAgents, R.hamelField], related: ["ml-engineer", "product", "safety"] }
     ] },
@@ -316,7 +320,7 @@ footer a { text-underline-offset: 2px; }
         ] },
         { name: "Measuring quality", items: [
           ["define-good", "Defining what good looks like", "Write down quality criteria before you judge outputs.", R.hamelEvals],
-          ["evals-product", "Evals", "Repeatable tests that show whether a change made things better.", R.hamelFaq],
+          ["evals-product", "Evals: testing AI output", "Repeatable tests that show whether a change made things better.", R.hamelFaq],
           ["unit-economics", "Cost and speed per use", "Every AI call costs money and time, and both shape the design.", null]
         ] }
       ], links: [R.pairGuidebook, R.hamelEvals], related: ["ai-engineer", "leader", "safety"] }
@@ -336,7 +340,7 @@ footer a { text-underline-offset: 2px; }
         { name: "Rights and credit", items: [
           ["copyright", "Copyright and AI", "Who owns AI-assisted work, and what training on others' work means.", R.copyrightOffice],
           ["licensing", "Licensing and commercial use", "Check each tool's terms before you sell what you make.", null],
-          ["labelling", "Labelling AI-made content", "Content Credentials show how a piece of media was made.", R.contentCredentials]
+          ["labelling", "Labelling AI-made content", "Standards like Content Credentials record how a piece of media was made.", R.contentCredentials]
         ] }
       ], links: [R.copyrightOffice, R.contentCredentials], related: ["everyday", "safety", "product"] },
       { id: "professional", name: "Professional at work", question: "How do I use AI to do my job better?", who: "People in any role bringing AI into documents, data, meetings and email.", groups: [
@@ -346,8 +350,8 @@ footer a { text-underline-offset: 2px; }
           ["meetings", "Meeting notes and follow-ups", "Transcripts, decisions and action items captured for you.", null]
         ] },
         { name: "Workflows", items: [
-          ["connectors", "Connecting AI to your apps", "Connectors and MCP let assistants work with your email, calendar and files.", R.ibmMcp],
-          ["automation", "No-code automation and agents", "Hand off multi-step tasks that run while you do other work.", R.ibmAgents],
+          ["connectors", "Connecting AI to your apps", "Connectors let assistants work with your email, calendar and files.", R.ibmMcp],
+          ["automation", "No-code automation and agents", "Agents are assistants that carry out multi-step tasks while you do other work.", R.ibmAgents],
           ["reusable-prompts", "Reusable prompts and skills", "Save instructions that work, so the whole team gets consistent results.", R.promptLibrary]
         ] },
         { name: "Working responsibly", items: [
@@ -438,6 +442,15 @@ footer a { text-underline-offset: 2px; }
     })));
   }
 
+  // Every perspective by name, so people who don't know their group can still find it.
+  function jumpList() {
+    return el("ul", { class: "jump" }, FAMILIES.map(function (f) {
+      return el("li", { style: "--c:" + f.color }, [el("span", { class: "jump-fam", text: f.name + ":" })].concat(f.personas.map(function (p) {
+        return el("a", { href: "#" + p.id, text: p.name });
+      })));
+    }));
+  }
+
   function render(focusId, scroll) {
     var r = route(), fam = r.fam, sel = r.sel;
     var all = allIds(), total = countDone(all);
@@ -450,10 +463,10 @@ footer a { text-underline-offset: 2px; }
 
     var intro = el("header", { class: "intro" }, [
       el("h1", { text: "AI Map" }),
-      el("p", { text: "AI looks different depending on where you stand. Someone using a chat app, a lawyer drafting policy and a researcher training models all need different ideas. This map shows nine perspectives, each with the concepts that matter from there. Start with the basics everyone shares, then explore the ones closest to you, and a few that aren't." }),
+      el("p", { text: "AI looks different depending on where you stand. Someone using a chat app, a lawyer drafting policy and a researcher training models all need different ideas. This map shows nine perspectives, each with the concepts that matter from there." }),
       el("ol", { class: "howto" }, [
         el("li", { text: "Read the six basics below. Everything else builds on them." }),
-        el("li", { text: "Choose Build, Shape or Use, then the perspective closest to you." }),
+        el("li", { text: "Find your perspective: choose Build, Shape or Use, then the perspective closest to you. Later, try one or two that aren't." }),
         el("li", { text: "Under each concept there's one beginner-friendly link. Open it, then tick the concept when you could explain it to a friend." })
       ]),
       el("div", { class: "toolbar" }, [
@@ -466,7 +479,7 @@ footer a { text-underline-offset: 2px; }
     var basicsIds = BASICS.items.map(function (i) { return i[0]; });
     var basics = el("section", { "aria-labelledby": "basics-h" }, [
       el("div", { class: "section-head" }, [
-        el("p", { class: "eyebrow", text: "Start here. You know " + countDone(basicsIds) + " of " + basicsIds.length + "." }),
+        el("p", { class: "eyebrow", text: "Step 1: start here. You know " + countDone(basicsIds) + " of " + basicsIds.length + "." }),
         el("h2", { id: "basics-h", text: BASICS.name }),
         el("p", { text: "Six ideas that every perspective builds on." })
       ]),
@@ -475,10 +488,11 @@ footer a { text-underline-offset: 2px; }
 
     var map = el("section", { "aria-labelledby": "map-h" }, [
       el("div", { class: "section-head" }, [
-        el("h2", { id: "map-h", text: "Pick a way to look at AI" }),
-        el("p", { text: "AI gets built first, then shaped into products and rules, then used. Choose where you stand to see the perspectives inside it. Most people end up with two or three." })
+        el("p", { class: "eyebrow", text: "Step 2" }),
+        el("h2", { id: "map-h", text: "Find your perspective" }),
+        el("p", { text: "The nine perspectives sit in three groups: people who build AI, people who shape it, and people who use it. Choose a group, then the perspective closest to you. Most people end up with two or three." })
       ]),
-      el("nav", { class: "tabs", "aria-label": "Ways to look at AI" }, FAMILIES.map(function (f) {
+      el("nav", { class: "tabs", "aria-label": "Groups of perspectives" }, FAMILIES.map(function (f) {
         var ids = []; f.personas.forEach(function (p) { ids = ids.concat(itemIds(p.groups)); });
         var n = f.personas.length;
         return el("a", { class: "tab", href: "#" + f.id, style: "--c:" + f.color, "aria-current": fam === f ? "true" : "false" }, [
@@ -496,7 +510,7 @@ footer a { text-underline-offset: 2px; }
           el("span", { class: "prog" }, [el("span", { class: "bar", "aria-hidden": "true" }, [el("span", { style: "width:" + pct + "%" })]), el("span", { text: d + "/" + ids.length })])
         ]);
       }))
-    ] : [el("p", { class: "hint", text: "Choose one above to see its perspectives." })]));
+    ] : [el("p", { class: "hint", text: "Choose a group above, or go straight to a perspective:" }), jumpList()]));
 
     var detail = sel ? el("section", { class: "panel detail", id: "perspective", style: "--c:" + sel.family.color, "aria-labelledby": "detail-h" }, [
       el("div", { class: "detail-head" }, [
@@ -513,7 +527,7 @@ footer a { text-underline-offset: 2px; }
         ]);
       })),
       linkRow(sel.links, "Go further:"),
-      el("div", { class: "related" }, [el("span", { text: "Also look at:" })].concat(sel.related.filter(function (r) { return PERSONAS[r]; }).map(function (r) {
+      el("div", { class: "related" }, [el("span", { text: "Related perspectives:" })].concat(sel.related.filter(function (r) { return PERSONAS[r]; }).map(function (r) {
         return el("a", { href: "#" + r, text: PERSONAS[r].name });
       })))
     ]) : null;
